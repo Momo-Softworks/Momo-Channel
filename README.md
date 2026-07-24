@@ -17,7 +17,7 @@ Add to `~/.config/guix/channels.scm` and `guix pull`:
 ```scheme
 (channel
   (name 'momo)
-  (url "https://github.com/Momo-Softworks/momo-channel")
+  (url "https://github.com/Momo-Softworks/Momo-Channel")
   (branch "main")
   (introduction
    (make-channel-introduction
