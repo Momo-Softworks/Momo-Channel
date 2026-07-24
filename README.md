@@ -21,7 +21,7 @@ Add to `~/.config/guix/channels.scm` and `guix pull`:
   (branch "main")
   (introduction
    (make-channel-introduction
-    "INTRODUCTION-COMMIT"
+    "77323d4a28f0e4fb2ba96f098643c743e0627290"
     (openpgp-fingerprint
      "989C 4DF6 BE60 E876 9E71  2001 7B98 B55D E129 2F08"))))
 ```
