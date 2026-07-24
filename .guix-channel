@@ -1,0 +1,4 @@
+;; Momo Softworks Guix channel.  Modules live at the repository root
+;; under momo/ — e.g. (momo packages claude-code), (momo services flatpak).
+(channel
+  (version 0))
