@@ -1,4 +1,4 @@
-;;; media-collection.scm — media-collection.el with yt-dlp and mpv baked in.
+;;; media-collection.scm — media-collection.el with yt-dlp baked in.
 
 (define-module (momo packages media-collection)
   #:use-module (guix packages)
@@ -6,11 +6,11 @@
   #:use-module (guix git-download)
   #:use-module (guix build-system emacs)
   #:use-module ((guix licenses) #:prefix license:)
-  #:use-module (gnu packages video)           ;yt-dlp, mpv
+  #:use-module (gnu packages video)           ;yt-dlp
   #:export (emacs-media-collection))
 
 (define emacs-media-collection
-  (let ((commit "e60d2236727eb0616df4fc7da03b640729194e24")
+  (let ((commit "87b6c60bd7c7da556b294687ee82d489789e9d69")
         (revision "0"))
     (package
       (name "emacs-media-collection")
@@ -23,14 +23,14 @@
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "1y5pyr36xc43b7y76ab8hn7gsh70mwg3hdz1v33ihryf83chfiml"))))
+          (base32 "12rbilgsjq5ridga5zy24pbwyq9nzqxnb3x3x9vgblcm5afbjmas"))))
       (build-system emacs-build-system)
       (arguments
        (list
         #:phases
         #~(modify-phases %standard-phases
-            ;; Refer to yt-dlp and mpv by absolute store path so the
-            ;; package works with nothing on PATH.  It stays a defcustom, so a user can
+            ;; Refer to yt-dlp by absolute store path so the package works
+            ;; with nothing on PATH.  It stays a defcustom, so a user can
             ;; still point it elsewhere.
             (add-after 'unpack 'embed-tool-paths
               (lambda* (#:key inputs #:allow-other-keys)
@@ -38,12 +38,8 @@
                   (("\\(defcustom media-collection-program \"yt-dlp\"")
                    (string-append
                     "(defcustom media-collection-program \""
-                    (search-input-file inputs "/bin/yt-dlp") "\""))
-                  (("\\(defcustom media-collection-player-program \"mpv\"")
-                   (string-append
-                    "(defcustom media-collection-player-program \""
-                    (search-input-file inputs "/bin/mpv") "\""))))))))
-      (inputs (list mpv yt-dlp))
+                    (search-input-file inputs "/bin/yt-dlp") "\""))))))))
+      (inputs (list yt-dlp))
       (home-page "https://github.com/chubbymomo/media-collection.el")
       (synopsis "Save media to a local collection with yt-dlp")
       (description "media-collection.el saves media (Instagram, YouTube,
