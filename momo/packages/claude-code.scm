@@ -22,7 +22,7 @@
 ;;; What we DO (verified 2026-06):
 ;;;   * Leave the ELF interpreter as /lib64/ld-linux-x86-64.so.2 UNCHANGED, and
 ;;;     have the SYSTEM config provide that path via `extra-special-file'
-;;;     pointing at Guix's glibc loader (see config.scm).  The binary is then
+;;;     pointing at Guix's glibc loader (see REQUIRES below).  The binary is then
 ;;;     directly executable, so process.execPath is the real binary and Claude
 ;;;     Code's self-re-exec features work.
 ;;;   * patchelf --set-rpath <glibc>/lib (interpreter untouched) so the loader
@@ -32,7 +32,7 @@
 ;;;   * Route searching to a Guix `ripgrep' on PATH (USE_BUILTIN_RIPGREP=0) so
 ;;;     grep/ripgrep never re-spawn the 233 MB binary for every search.
 ;;;
-;;; REQUIRES the companion system service in config.scm:
+;;; REQUIRES a companion service in the consumer's operating-system config:
 ;;;   (extra-special-file "/lib64/ld-linux-x86-64.so.2"
 ;;;                       (file-append glibc "/lib/ld-linux-x86-64.so.2"))
 ;;; Without it the binary cannot start (no interpreter at that path).
@@ -46,10 +46,10 @@
 ;;; To bump: change `version', then read the new linux-x64 checksum from
 ;;;   <base>/<version>/manifest.json  and convert with `guix hash'.
 ;;;
-;;; Usage:
-;;;   guix build   -f claude-code.scm
-;;;   guix shell   -f claude-code.scm -- claude --version
-;;;   guix install -f claude-code.scm        ;; or add to a manifest/home config
+;;; Usage (with the momo channel pulled, or a checkout on the load path):
+;;;   guix build   claude-code
+;;;   guix shell   claude-code -- claude --version
+;;;   guix install claude-code               ;; or add to a manifest/home config
 
 (define-module (momo packages claude-code)
   #:use-module (guix packages)
