@@ -10,7 +10,7 @@
   #:export (emacs-media-collection))
 
 (define emacs-media-collection
-  (let ((commit "87b6c60bd7c7da556b294687ee82d489789e9d69")
+  (let ((commit "589f7e47e260e86c31792d2f207057b06060c280")
         (revision "0"))
     (package
       (name "emacs-media-collection")
@@ -23,7 +23,7 @@
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "12rbilgsjq5ridga5zy24pbwyq9nzqxnb3x3x9vgblcm5afbjmas"))))
+          (base32 "1vmh8dd3dk8x5c890dz2ir1yfb65xk54s8m881a7phkcpymmkawc"))))
       (build-system emacs-build-system)
       (arguments
        (list
