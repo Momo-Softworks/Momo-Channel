@@ -10,7 +10,7 @@
   #:export (emacs-media-collection))
 
 (define emacs-media-collection
-  (let ((commit "0d93efe8825bcf7dee0719792da00f4deb903d39")
+  (let ((commit "e60d2236727eb0616df4fc7da03b640729194e24")
         (revision "0"))
     (package
       (name "emacs-media-collection")
